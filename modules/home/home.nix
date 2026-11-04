@@ -37,6 +37,7 @@
     # Development tools
     vscode
     marktext
+    opencode-desktop
 
     # Programming languages
     python3
