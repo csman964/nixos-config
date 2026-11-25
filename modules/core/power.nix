@@ -19,5 +19,6 @@
             Type = "oneshot";
             RemainAfterExit = true;
             ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set performance";
+        };
     };
 }
