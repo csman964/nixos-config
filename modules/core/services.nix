@@ -49,4 +49,10 @@
 
     # Keep only the last 5 generations
     boot.loader.systemd-boot.configurationLimit = 5;
+
+    # FUSE pour rclone (pCloud Drive)
+    programs.fuse = {
+        enable = true;
+        userAllowOther = true;
+    };
 }
