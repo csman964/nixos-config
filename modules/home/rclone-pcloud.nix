@@ -2,16 +2,13 @@
 
 {
   systemd.user.services.rclone-pcloud = {
-    Unit = {
-      Description = "rclone mount pCloud Drive";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
-    };
-    Service = {
-      # Démarre seulement si le remote est déjà configuré
+    Description = "rclone mount pCloud Drive";
+
+    wantedBy = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+
+    serviceConfig = {
       ConditionPathExists = "%h/.config/rclone/rclone.conf";
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/pCloudDrive";
       ExecStart = ''
