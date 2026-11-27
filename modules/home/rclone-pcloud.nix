@@ -1,11 +1,6 @@
 { config, pkgs, username, lib, ... }:
 
 {
-  home.packages = with pkgs; [
-    rclone
-    fuse3
-  ];
-
   systemd.user.services.rclone-pcloud = {
     Unit = {
       Description = "rclone mount pCloud Drive";

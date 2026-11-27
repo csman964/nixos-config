@@ -26,6 +26,7 @@
 
     # Cloud
     rclone
+    fuse3
 
     # Automation
     ansible
