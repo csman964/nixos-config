@@ -2,7 +2,7 @@
 
 {
   systemd.user.services.rclone-pcloud = {
-    Description = "rclone mount pCloud Drive";
+    description = "rclone mount pCloud Drive";
 
     wantedBy = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
