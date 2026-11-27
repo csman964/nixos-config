@@ -10,7 +10,13 @@
 
     serviceConfig = {
       ConditionPathExists = "%h/.config/rclone/rclone.conf";
+
+      Environment = [
+        "PATH=/run/wrappers/bin:${lib.makeBinPath [ pkgs.coreutils ]}"
+      ];
+
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/pCloudDrive";
+
       ExecStart = ''
         ${pkgs.rclone}/bin/rclone mount pcloud: %h/pCloudDrive \
           --config=%h/.config/rclone/rclone.conf \
@@ -20,7 +26,9 @@
           --allow-other \
           --log-level INFO
       '';
+
       ExecStop = "/run/wrappers/bin/fusermount3 -u %h/pCloudDrive";
+
       Restart = "on-failure";
       RestartSec = 10;
     };
