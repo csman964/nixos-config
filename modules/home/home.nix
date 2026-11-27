@@ -25,7 +25,7 @@
     keepassxc
 
     # Cloud
-    pcloud
+    rclone
 
     # Automation
     ansible
