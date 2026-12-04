@@ -40,6 +40,12 @@
         allowReboot = false;
     };
 
+    # autoUpgrade with a flake uses the pinned flake.lock, so update it first
+    # (the --commit-lock-file flag then commits the refreshed lock file)
+    systemd.services.nixos-upgrade.preStart = ''
+        ${pkgs.nix}/bin/nix flake update --flake /home/${username}/nixos-config
+    '';
+
     # Garbage collector
     nix.gc = {
         automatic = true;
